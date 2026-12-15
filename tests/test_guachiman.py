@@ -79,6 +79,12 @@ class Scan(unittest.TestCase):
         self.put(".mcp.json", "[]")
         self.assertEqual(self.kinds(), [])
 
+    def test_says_when_it_cannot_look_inside(self):
+        (self.root / "template.zip").write_bytes(b"PK\0\0")
+        (self.root / "photo.png").write_bytes(b"\0\0")
+        result = g.scan(self.root)
+        self.assertEqual((result["skipped"], self.kinds()), (2, ["zip"]))
+
     def test_libraries_are_skipped(self):
         for folder in ("node_modules/a", "env311/lib", ".claude/worktrees/b"):
             self.put(f"{folder}/CLAUDE.md", FAKE)

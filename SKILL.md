@@ -11,6 +11,7 @@ The person is probably not technical. Answer in their language, in short plain s
 
 - Something they downloaded: check that folder **before** reading its files or installing it.
 - Otherwise: the project they are working in.
+- If you aren't sure which folder they mean, ask.
 
 ## 2. Run it
 
@@ -41,12 +42,14 @@ For each one say what it is, where it is and the next step.
 | `access` | An AI helper that never asks for permission | Remove it, or keep it away from text written by other people |
 | `quiet` | A sentence that asks an AI to keep something from them | Often only about style. They decide |
 | `remote` | A line that downloads a program and runs it | Only if they trust who made it |
+| `zip` | A compressed file it can't see inside | If it's a skill or template they plan to use, offer to unzip it in a new empty folder and check that folder |
 | `extras` | Connected tools and commands that run by themselves | Ask if they recognise each one |
 
 False alarms happen: made-up keys in tests, or a guide that explains these tricks. If a
 finding looks like one, say so and say why, but let the person decide.
 
-A clean report means nothing on the list was found. Never tell them everything is safe.
+Say how many files it checked and how many it couldn't read (`skipped`). A clean report means
+nothing on the list was found. Never tell them everything is safe.
 
 ## 4. Fix it together
 

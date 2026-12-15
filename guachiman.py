@@ -27,6 +27,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "__pycache__", "dist", "build", ".next", "vendor", "site-packages", "worktrees"}
 MAX_BYTES = 2_000_000
+ARCHIVES = {".zip", ".rar", ".7z", ".gz", ".tgz", ".tar", ".skill"}
 MAX_SHOWN = 8  # places listed per finding
 
 KEYS = {  # name of the service -> what its keys look like
@@ -72,10 +73,11 @@ TEXT = {
         "quiet": ("Told not to tell you", "A sentence asks an AI to keep something from you. Sometimes it's just about style.", "Read that line and decide if you're fine with it."),
         "remote": ("Runs code from the internet", "A line downloads a program and runs it without showing it to you.", "Only run it if you trust who made it."),
         "access": ("Full access without asking", "An AI helper can do anything on your computer without asking you first.", "Remove that permission, or use it only where nobody else's text gets in."),
+        "zip": ("Closed zip files", "I can't see inside these.", "If one is a skill or template you'll use, unzip it in a new folder and check that folder first."),
         "extras": ("Connections and automatic commands", "Outside tools your AI can use, or commands that run by themselves.", "Check that you know each one. Remove what you don't use."),
         "clean": ("All clear", "I checked {n} files and found nothing on my list."), "red": ("Stop and look", "Fix the red ones first."), "yellow": ("Worth a look", "Nothing urgent. Check these when you can."),
         "more": "and {n} more", "where": "Where", "do": "What to do", "line": "line",
-        "limit": "Guachimán looks for known signs. A clean report isn't a promise that everything is safe.", "files": "{n} files checked", "title": "Guachimán’s report",
+        "limit": "Guachimán looks for known signs. A clean report isn't a promise that everything is safe.", "files": "{n} files checked, {s} I couldn't read (images, apps, very big files)", "title": "Guachimán’s report",
     },
     "es": {
         "keys": ("Llaves sueltas", "Hay una llave o contraseña escrita en un archivo donde no va.", "Primero anúlala en la página del servicio. Después crea una nueva y guárdala solo en .env."),
@@ -85,13 +87,14 @@ TEXT = {
         "quiet": ("Le piden que no te cuente", "Una frase le pide a una IA que no te diga algo. A veces es solo cuestión de estilo.", "Lee esa línea y decide si te parece bien."),
         "remote": ("Corre código de internet", "Una línea descarga un programa y lo corre sin mostrártelo.", "Córrela solo si confías en quien la hizo."),
         "access": ("Acceso total sin preguntar", "Un ayudante de IA puede hacer de todo en tu computadora sin pedirte permiso.", "Quita ese permiso, o úsalo solo donde no entre texto de otras personas."),
+        "zip": ("Archivos zip cerrados", "No puedo ver lo que traen adentro.", "Si uno es una skill o plantilla que vas a usar, descomprímelo en una carpeta nueva y revisa esa carpeta primero."),
         "extras": ("Conexiones y comandos automáticos", "Herramientas de afuera que tu IA puede usar, o comandos que corren solos.", "Revisa que conozcas cada una. Quita las que no uses."),
         "clean": ("Todo en orden", "Revisé {n} archivos y no encontré nada de mi lista."), "red": ("Alto, mira esto", "Arregla primero lo rojo."), "yellow": ("Vale la pena mirar", "Nada urgente. Revísalo cuando puedas."),
         "more": "y {n} más", "where": "Dónde", "do": "Qué hacer", "line": "línea",
-        "limit": "Guachimán busca señales conocidas. Un reporte limpio no promete que todo sea seguro.", "files": "{n} archivos revisados", "title": "El reporte de Guachimán",
+        "limit": "Guachimán busca señales conocidas. Un reporte limpio no promete que todo sea seguro.", "files": "{n} archivos revisados, {s} que no puedo leer (imágenes, programas, archivos muy grandes)", "title": "El reporte de Guachimán",
     },
 }
-LEVEL = {"keys": "red", "env": "red", "invisible": "red", "orders": "red", "access": "yellow", "quiet": "yellow", "remote": "yellow", "extras": "yellow"}
+LEVEL = {"keys": "red", "env": "red", "invisible": "red", "orders": "red", "access": "yellow", "quiet": "yellow", "remote": "yellow", "zip": "yellow", "extras": "yellow"}
 
 
 def clean(name):
@@ -171,9 +174,9 @@ def check_settings(text, rel, add):
 
 
 def scan(root):
-    """{"files": n, "findings": [{"kind", "level", "places": [...]}]}. Never includes a key or suspicious text."""
+    """{"files": n, "skipped": n, "findings": [{"kind", "level", "places": [...]}]}. Never includes a key or suspicious text."""
     root = Path(root).resolve()
-    found, count, texts, secrets = {}, 0, [], {}
+    found, count, skipped, texts, secrets = {}, 0, 0, [], {}
 
     def add(kind, rel, line=None, what=""):
         place = {"file": clean(rel), "line": line, "what": what}
@@ -182,10 +185,13 @@ def scan(root):
 
     for path in files(root):
         text = read(path)
+        rel = path.relative_to(root)
         if text is None:
+            skipped += 1
+            if path.suffix.lower() in ARCHIVES:
+                add("zip", rel)
             continue
         count += 1
-        rel = path.relative_to(root)
         texts.append((rel, text))
         if is_env(path):
             secrets.update({value: name for name, value in env_values(text)})
@@ -230,7 +236,7 @@ def scan(root):
             check_settings(text, rel, add)
 
     order = sorted(found, key=lambda k: (LEVEL[k] != "red", list(LEVEL).index(k)))
-    return {"files": count, "findings": [{"kind": k, "level": LEVEL[k], "places": found[k]} for k in order]}
+    return {"files": count, "skipped": skipped, "findings": [{"kind": k, "level": LEVEL[k], "places": found[k]} for k in order]}
 
 
 def verdict(result):
@@ -254,7 +260,7 @@ def as_text(result, lang):
         if len(f["places"]) > MAX_SHOWN:
             out.append("    " + t["more"].format(n=len(f["places"]) - MAX_SHOWN))
         out += [f"    {t['do']}: {do}", ""]
-    return "\n".join(out + [t["limit"]])
+    return "\n".join(out + [t["files"].format(n=result["files"], s=result["skipped"]) + ". " + t["limit"]])
 
 
 def as_page(result, lang):
@@ -273,7 +279,7 @@ def as_page(result, lang):
     page = (HERE / "report.html").read_text(encoding="utf-8")
     for key, value in {
         "LANG": lang, "TITLE": e(t["title"]), "STATE": state, "HEAD": e(title), "SUB": e(text.format(n=result["files"])),
-        "ITEMS": "".join(items), "LIMIT": e(t["limit"]), "FILES": e(t["files"].format(n=result["files"])),
+        "ITEMS": "".join(items), "LIMIT": e(t["limit"]), "FILES": e(t["files"].format(n=result["files"], s=result["skipped"])),
         "SERIF": font("InstrumentSerif-Regular.ttf"), "SCENE": (HERE / "scene.js").read_text(encoding="utf-8"),
     }.items():
         page = page.replace("{{" + key + "}}", value)

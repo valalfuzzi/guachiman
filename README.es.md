@@ -62,7 +62,7 @@ Si lo usas con Claude, Claude sí lee el reporte (nombres de archivos, líneas y
 - **Llaves:** la forma conocida de diez tipos (Anthropic, OpenAI, GitHub, Slack, Google, AWS, Stripe, Notion, Telegram y llaves privadas), más cualquier secreto de tu `.env` que esté repetido en otro archivo.
 - **Archivos de instrucciones:** `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `SKILL.md`, las reglas de Cursor, Windsurf y Copilot, y los textos dentro de carpetas de skills, comandos, agentes y reglas. Busca órdenes en inglés y en español.
 - **Por qué no cita lo que encuentra:** ese texto puede ser una orden para una IA, y la tuya puede ser quien lee el resultado.
-- **Lo que se salta:** librerías, entornos virtuales, archivos de más de 2 MB y el propio Guachimán. No busca en el historial de git.
+- **Lo que se salta:** librerías, entornos virtuales, archivos de más de 2 MB y el propio Guachimán. No abre archivos zip, pero te avisa cuando hay uno. No busca en el historial de git.
 - **Códigos de salida:** 0 nada grave, 1 algo en rojo, 2 no pudo correr.
 - **La escena** está dibujada con código en `scene.js`. Fuentes: Instrument Serif y Press Start 2P, con licencia SIL Open Font License (en `fonts/`).
 - **Pruebas:** `python3 -m unittest discover -s tests`

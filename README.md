@@ -62,7 +62,7 @@ If you use it through Claude, Claude does read the report (file names, lines and
 - **Keys:** the known shapes of ten kinds (Anthropic, OpenAI, GitHub, Slack, Google, AWS, Stripe, Notion, Telegram and private keys), plus any secret in your `.env` that is repeated in another file.
 - **Instruction files:** `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `SKILL.md`, Cursor, Windsurf and Copilot rules, and text files inside skills, commands, agents and rules folders. Orders are matched in English and Spanish.
 - **Why it doesn't quote what it finds:** that text may be an order for an AI, and your AI could be the one reading the output.
-- **Skipped:** libraries, virtual environments, files over 2 MB, and Guachimán itself. It doesn't search git history.
+- **Skipped:** libraries, virtual environments, files over 2 MB, and Guachimán itself. It can't open zip files, but it tells you when there is one. It doesn't search git history.
 - **Exit codes:** 0 nothing serious, 1 something red, 2 it couldn't run.
 - **The scene** is drawn by code in `scene.js`. Fonts: Instrument Serif and Press Start 2P, SIL Open Font License (in `fonts/`).
 - **Tests:** `python3 -m unittest discover -s tests`
