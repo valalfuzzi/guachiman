@@ -6,7 +6,7 @@
 
 Revisa lo que le das de leer a tu IA, antes de que pase. Gratis, para quien usa Claude y no programa.
 
-![Un corazón rosado con gafas y gorra de vigilante revisa archivos con una linterna: el bueno pasa y el que trae una línea roja escondida se devuelve](assets/demo.gif)
+![Un corazón con gafas y gorra de vigilante revisa archivos con una linterna: el bueno pasa y el que trae una línea roja escondida se devuelve](assets/demo.gif)
 
 *El guachimán es quien cuida la entrada, en Venezuela y en otros países de Latinoamérica. La palabra viene del inglés «watchman».*
 

@@ -4,7 +4,7 @@ const W=240,H=126,CICLO=14,SUELO=104;
 const escena=(()=>{
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,p)=>a.map((v,i)=>v+(b[i]-v)*p),css=c=>`rgb(${c.map(Math.round)})`;
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=p=>{p=cl(p);return p*p*(3-2*p)};
-const TINTA='#141110',PAPEL='#F4F2EB',BLANCO='#FFFFFF',MANT='#F4E1A1',CIELO='#CFE4F2',LAV='#D8C8F0',ROSA='#F7C6D2',FUCSIA='#FF65C5',SALVIA='#C8D9C0',ROJO='#C8432B',VERDE='#169C81';
+const TINTA='#141110',PAPEL='#F4F2EB',BLANCO='#FFFFFF',MANT='#F4E1A1',CIELO='#CFE4F2',LAV='#D8C8F0',ROSA='#F7C6D2',PIEL='#F4F2EB',SALVIA='#C8D9C0',ROJO='#C8432B',VERDE='#169C81';
 /* Tarde y noche: mezclas de los colores de la marca con la tinta */
 const TARDE=['#8E86C9','#D8A0CF','#F7B6BE','#F8CFA6','#F4E1A1'].map(rgb),NOCHE=['#17142B','#262047','#3D3268','#5E4A86','#8A6BA0'].map(rgb);
 const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)/16);
@@ -25,8 +25,8 @@ GORRA=['....kkkkkkkk....','..kknnnnnnnnkk..','.knnnnnyynnnnnk.','.knnnnnyynnnnnk
 function guardia(x,y,alerta,mira,parpadea){
  const salto=alerta?Math.round(Math.abs(Math.sin(alerta*9))*4*Math.max(0,1-alerta)):0;y-=salto;
  for(const p of[13,20]){r(x+p,y+25,2,8+salto,TINTA);r(x+p-2,y+32+salto,4,2,TINTA)}
- sprite(x,y,SANZON,{k:TINTA,f:FUCSIA,w:BLANCO});
- const d=Math.round(mira*2);for(const p of[8,24])parpadea?r(x+p+d,y+12,4,1,TINTA):(r(x+p+d,y+9,3,5,TINTA),r(x+p+d-1,y+10,5,3,TINTA));
+ sprite(x,y,SANZON,{k:TINTA,f:PIEL,w:BLANCO});
+ const d=Math.round(mira);for(const p of[8,22])parpadea?r(x+p+d,y+12,5,1,TINTA):(r(x+p+d+1,y+10,3,5,TINTA),r(x+p+d,y+11,5,3,TINTA));
  sprite(x+18,y-5,GORRA,{n:'#4F6FA8',m:'#2E2850',y:MANT,k:TINTA});
  r(x+1,y+20,7,2,TINTA);r(x-5,y+18,7,5,TINTA);r(x-8,y+17,3,7,TINTA);r(x-7,y+18,1,5,MANT)}
 /* Un archivo con patas */

@@ -6,7 +6,7 @@
 
 Checks what you feed your AI, before it gets in. Free, for people who use Claude and don't code.
 
-![A pink heart with glasses and a guard cap checks files with a flashlight: the good one gets through and the one with a hidden red line is sent back](assets/demo.gif)
+![A heart with glasses and a guard cap checks files with a flashlight: the good one gets through and the one with a hidden red line is sent back](assets/demo.gif)
 
 *A **guachimán** is the guard at the gate, in Venezuela and other Latin American countries. The word comes from "watchman".*
 
